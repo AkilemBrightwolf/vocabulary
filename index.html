@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Seules destinations autorisées : le site lui-même et GitHub pour la synchronisation facultative. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Vocabulaire</title>
+    <meta
+      name="description"
+      content="Apprendre et employer des mots français précis : fil de mots, répétition espacée, exercices."
+    />
+    <meta name="theme-color" content="#b6c8c9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071012" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-title" content="Vocabulaire" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icone-192.png" />
+    <link rel="apple-touch-icon" href="icons/icone-180.png" />
+    <link rel="stylesheet" href="css/polices.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="fog f1" aria-hidden="true"></div>
+    <div class="fog f2" aria-hidden="true"></div>
+
+    <div id="app">
+      <main id="views">
+        <section class="view" data-view="feed" aria-label="Mots">
+          <div class="topbar">
+            <button class="round" data-act="go" data-id="profile" aria-label="Ma progression">
+              <svg class="ico" viewBox="0 0 24 24">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+                <path d="M8.5 16v-3.5M12 16V8M15.5 16v-5.5" />
+              </svg>
+            </button>
+            <button class="goalpill" id="goalPill" data-act="goalinfo">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.5L5.5 21V4.5a1 1 0 0 1 1-1z" /></svg
+              ><span id="goalNum">0/10</span><span class="bar"><i id="goalBar"></i></span>
+            </button>
+            <button class="round" data-act="go" data-id="cats" aria-label="Choisir les thèmes">
+              <svg class="ico" viewBox="0 0 24 24">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg
+              ><span class="dot" id="mixDot" hidden></span>
+            </button>
+          </div>
+          <div class="feed" id="feed"></div>
+        </section>
+
+        <section class="view panel is-off" data-view="cats" aria-label="Thèmes">
+          <div class="pscroll">
+            <div class="pwrap">
+              <header class="ph">
+                <h1>Thèmes</h1>
+                <p>Compose ton fil de mots, ou retrouve un mot précis.</p>
+              </header>
+              <label class="search"
+                ><svg class="ico" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="M20 20l-4.2-4.2" /></svg
+                ><input
+                  id="q"
+                  type="search"
+                  placeholder="Un mot ou une idée"
+                  autocomplete="off"
+                  aria-label="Chercher un mot ou une idée"
+              /></label>
+              <div class="list" id="qres" hidden></div>
+              <div id="catsMain">
+                <div class="qsug">
+                  <span class="muted">Par idée :</span
+                  ><button class="chipbtn ghost" data-act="qsug" data-id="retarder une décision">
+                    retarder une décision</button
+                  ><button class="chipbtn ghost" data-act="qsug" data-id="critiquer vivement">critiquer vivement</button
+                  ><button class="chipbtn ghost" data-act="qsug" data-id="éviter de répondre">éviter de répondre</button
+                  ><button class="chipbtn ghost" data-act="qsug" data-id="confirmer par des faits">
+                    confirmer par des faits</button
+                  ><button class="chipbtn ghost" data-act="qsug" data-id="discours confus">discours confus</button>
+                </div>
+                <div class="mixbar">
+                  <span><b id="mixLabel">Tous les thèmes</b> <span class="muted" id="mixCount"></span></span
+                  ><button class="chipbtn" data-act="mixall" id="mixAll">Tout afficher</button>
+                </div>
+                <div class="tiles" id="tiles" style="margin-top: 12px"></div>
+                <button class="btn primary wide" data-act="go" data-id="feed" style="margin-top: 14px">
+                  Voir ces mots
+                </button>
+                <h2 class="sec">Mes collections</h2>
+                <div class="list" id="colls"></div>
+                <h2 class="sec">Pièges de sens par type</h2>
+                <div class="chips" id="trapTypes" style="margin-top: 10px"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view panel is-off" data-view="practice" aria-label="Pratique">
+          <div class="pscroll"><div class="pwrap" id="practice"></div></div>
+        </section>
+
+        <section class="view panel is-off" data-view="profile" aria-label="Progression">
+          <div class="pscroll"><div class="pwrap" id="profile"></div></div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Navigation">
+        <button class="tab" data-act="go" data-id="feed" data-tab="feed" aria-current="page">
+          <svg class="ico" viewBox="0 0 24 24">
+            <path d="M3 5.6c2.6-1 5.6-.9 9 1 3.4-1.9 6.4-2 9-1v13c-2.6-1-5.6-.9-9 1-3.4-1.9-6.4-2-9-1z" />
+            <path d="M12 6.6v13" /></svg
+          >Mots
+        </button>
+        <button class="tab" data-act="go" data-id="cats" data-tab="cats">
+          <svg class="ico" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.6" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" /></svg
+          >Thèmes
+        </button>
+        <button class="tab" data-act="go" data-id="practice" data-tab="practice">
+          <svg class="ico" viewBox="0 0 24 24">
+            <path d="M4.5 12a7.5 7.5 0 0 1 13.2-4.9M19.5 12a7.5 7.5 0 0 1-13.2 4.9" />
+            <path d="M18 3.5v4h-4M6 20.5v-4h4" /></svg
+          >Pratique<span class="badge" id="dueBadge" hidden>0</span>
+        </button>
+        <button class="tab" data-act="go" data-id="profile" data-tab="profile">
+          <svg class="ico" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 20.5c1.5-3.8 4.3-5.6 7.5-5.6s6 1.8 7.5 5.6" /></svg
+          >Profil
+        </button>
+      </nav>
+    </div>
+
+    <div class="quiz" id="quiz" hidden role="dialog" aria-modal="true" aria-label="Quiz">
+      <div class="qh">
+        <button class="round sm" data-act="qclose" aria-label="Quitter le quiz">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <span class="bar"><i id="qBar"></i></span>
+        <span class="cnt" id="qCount">1/10</span>
+      </div>
+      <div id="qBody"></div>
+    </div>
+
+    <div class="sheet-wrap" id="sheetWrap" hidden>
+      <div class="sheet-back" data-act="backdrop"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+        <div class="sheet-head" id="sheetHead"></div>
+        <div id="sheetBody"></div>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

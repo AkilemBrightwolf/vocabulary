@@ -1,0 +1,16 @@
+{
+  "name": "Vocabulaire",
+  "short_name": "Vocabulaire",
+  "description": "Apprendre et employer des mots français précis.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e5ebe6",
+  "theme_color": "#b6c8c9",
+  "icons": [
+    { "src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# Exports de progression : données personnelles, à ne jamais publier.
+mots-rares-*.json
+progression*.json
